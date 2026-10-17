@@ -4,6 +4,22 @@
 
 A key part of the project is the **Ritual 40+** flow. Customer submissions are validated before entering the automation layer, where the system can deliver digital content, notify the business and store structured lead information for follow-up.
 
+### Product Overview
+
+A commerce experience that guides customers from product discovery toward WhatsApp-assisted purchasing and useful follow-up.
+
+### Product Design & UX/UI
+
+Responsive content, clear purchase paths and the Ritual 40+ form prioritize simple interactions and customer understanding.
+
+### What I Built
+
+A React commerce interface, secure lead validation and automated e-book delivery and notifications.
+
+### Automation Scope
+
+This product uses Make workflow automation, **not AI-powered product features**. Payments and CRM integrations are potential future extensions, not current features.
+
 ### Core stack
 ![React](https://img.shields.io/badge/React-252824?style=flat-square&logo=react&logoColor=74CDA7) ![Vite](https://img.shields.io/badge/Vite-252824?style=flat-square&logo=vite&logoColor=74CDA7) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-252824?style=flat-square&logo=tailwindcss&logoColor=74CDA7) ![Express](https://img.shields.io/badge/Express-252824?style=flat-square&logo=express&logoColor=74CDA7) ![Make](https://img.shields.io/badge/Make-252824?style=flat-square&logo=make&logoColor=74CDA7) ![Vercel](https://img.shields.io/badge/Vercel-252824?style=flat-square&logo=vercel&logoColor=74CDA7)
 
