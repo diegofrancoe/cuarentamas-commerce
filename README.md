@@ -1,20 +1,8 @@
 <p align="center"><a href="https://cuarentamas.com/"><img src="docs/readme-hero.svg" alt="40+ commerce platform overview" width="100%"></a></p>
 
-40+ is a responsive commerce experience built around a real customer journey: product discovery, WhatsApp-assisted purchasing and automated post-interaction communication. The platform combines a React frontend with secure form processing and external automation so customer-facing flows remain simple while operational follow-up happens behind the scenes.
+# 40+ — Commerce and Customer Automation
 
-A key part of the project is the **Ritual 40+** flow. Customer submissions are validated before entering the automation layer, where the system can deliver digital content, notify the business and store structured lead information for follow-up.
-
-### Product Overview
-
-A commerce experience that guides customers from product discovery toward WhatsApp-assisted purchasing and useful follow-up.
-
-### Product Design & UX/UI
-
-Responsive content, clear purchase paths and the Ritual 40+ form prioritize simple interactions and customer understanding.
-
-### What I Built
-
-A React commerce interface, secure lead validation and automated e-book delivery and notifications.
+I designed and built a mobile-friendly product experience that moves buyers to WhatsApp and automates e-book delivery for the Ritual 40+ flow. The form is validated server-side before triggering Make. The project uses workflow automation, not AI or integrated checkout.
 
 ### Automation Scope
 
@@ -67,6 +55,13 @@ The architecture is modular enough to introduce direct payments or a dedicated C
 npm ci
 cp .env.example .env
 npm run dev
+~~~
+
+Project checks (run separately):
+
+~~~bash
+npm run lint
+npm run build
 ~~~
 
 ~~~text
