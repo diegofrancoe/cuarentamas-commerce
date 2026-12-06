@@ -1,9 +1,9 @@
 import axios from "axios";
 import { randomUUID } from "node:crypto";
 import { verifyTurnstile } from "../server/turnstile.js";
+import { buildSafeOutputFields, cleanString } from "../server/experience-security.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const cleanString = (value) => (typeof value === "string" ? value.trim() : "");
 const MAX_LENGTHS = { nombre: 120, email: 254, celular: 30, ciudad: 100, experiencia: 2000 };
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
@@ -52,14 +52,8 @@ export default async function handler(req, res) {
     return res.status(413).json({ error: "La solicitud supera el tamaño permitido." });
   }
 
-  if (isRateLimited(getClientIp(req))) {
-    res.setHeader("Retry-After", "3600");
-    return res.status(429).json({
-      error: "Has realizado varios intentos. Espera un momento antes de volver a enviar.",
-    });
-  }
-
   const {
+    requestId,
     nombre,
     email,
     celular = "",
@@ -94,6 +88,13 @@ export default async function handler(req, res) {
     });
   }
 
+  if (isRateLimited(getClientIp(req))) {
+    res.setHeader("Retry-After", "3600");
+    return res.status(429).json({
+      error: "Has realizado varios intentos. Espera un momento antes de volver a enviar.",
+    });
+  }
+
   if (!cleanName || !cleanEmail || !cleanExperience || consentimiento !== true) {
     return res.status(400).json({
       error: "Completa los campos obligatorios y autoriza el envío del e-book.",
@@ -123,8 +124,8 @@ export default async function handler(req, res) {
   const webhookUrl = process.env.EXPERIENCE_WEBHOOK_URL;
   const webhookToken = process.env.EXPERIENCE_WEBHOOK_TOKEN;
 
-  if (!webhookUrl) {
-    console.error("Falta EXPERIENCE_WEBHOOK_URL en el entorno.");
+  if (!webhookUrl || !webhookToken) {
+    console.error("Falta configurar de forma completa el webhook de experiencias.");
     return res.status(500).json({
       error: "El formulario no está disponible en este momento. Inténtalo más tarde.",
     });
@@ -136,7 +137,9 @@ export default async function handler(req, res) {
       process.env.PUBLIC_SITE_URL || "https://cuarentamas.com",
     ).replace(/\/+$/, "");
     const payload = {
-      submissionId: randomUUID(),
+      submissionId: /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(cleanString(requestId))
+        ? cleanString(requestId)
+        : randomUUID(),
       source: "web-experiencia-ritual-40",
       formVersion: "2026-08-31",
       nombre: cleanName,
@@ -156,14 +159,20 @@ export default async function handler(req, res) {
       contactEmail: "contacto@cuarentamas.com",
       submittedAt: new Date().toISOString(),
       pageUrl: req.headers.referer || "",
-      userAgent: req.headers["user-agent"] || "",
-      ip: getClientIp(req),
+      safe: buildSafeOutputFields({
+        nombre: cleanName,
+        email: cleanEmail,
+        celular,
+        ciudad,
+        experiencia: cleanExperience,
+        pageUrl: req.headers.referer || "",
+      }),
     };
 
-    const headers = { "Content-Type": "application/json" };
-    if (webhookToken) {
-      headers["x-make-apikey"] = webhookToken;
-    }
+    const headers = {
+      "Content-Type": "application/json",
+      "x-make-apikey": webhookToken,
+    };
 
     await axios.post(webhookUrl, payload, {
       headers,

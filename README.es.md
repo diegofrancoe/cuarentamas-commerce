@@ -14,7 +14,7 @@ Proyecto desarrollado por **Diego Franco** para **cuarentamas / 40+**, marca de 
 
 Una persona puede conocer el Colágeno Hidrolizado 40+, preparar un pedido para continuar por WhatsApp o compartir su experiencia para recibir el e-book Ritual 40+. El formulario valida la solicitud en el servidor y la entrega a Make. El escenario envía un aviso interno, responde al cliente y registra la información en Google Sheets, almacenado en Drive.
 
-**Corte documentado: 2 de septiembre de 2026, America/Bogota.** Sitio publicado; escenario de Make activo; correo y botones aprobados por el responsable de la marca; DKIM habilitado. El flujo funciona en las pruebas registradas, pero aún tiene mejoras pendientes de deduplicación, estados y recuperación de errores. No se presenta como un sistema transaccional de entrega exactamente una vez.
+**Corte documentado: 2 de septiembre de 2026, America/Bogota.** Sitio publicado; escenario de Make activo; correo y botones aprobados por el responsable de la marca; DKIM habilitado. El navegador ahora conserva el mismo `submissionId` durante los reintentos, pero el escenario activo de Make todavía debe usarlo para deduplicar de forma durable; también siguen pendientes los estados de entrega y la recuperación de errores. No se presenta como un sistema transaccional de entrega exactamente una vez.
 
 ## La historia del proyecto
 
@@ -22,7 +22,7 @@ Una persona puede conocer el Colágeno Hidrolizado 40+, preparar un pedido para 
 
 **Segunda etapa — rediseño y ventas por WhatsApp.** Después se rediseñó la experiencia de marca y se adaptó el carrito para preparar el pedido y continuar la venta por WhatsApp. La decisión respondió a las prioridades del negocio: reducir la inversión necesaria y facilitar la operación diaria y la atención directa al cliente.
 
-El cambio priorizó una solución más adecuada para esa etapa del negocio, conservando el código histórico de Tiendanube como trazabilidad. A cambio, el pago y la confirmación del pedido se gestionan fuera de la web, con intervención humana. La motivación económica fue confirmada por el responsable del proyecto; no se publican cifras de ahorro ni comparaciones de tarifas que no hayan sido medidas.
+El cambio priorizó una solución más adecuada para esa etapa del negocio, conservando la integración histórica de Tiendanube en Git y en la documentación del caso. Los adaptadores inactivos y los puntos de configuración de credenciales se retiraron del árbol desplegable para impedir una reactivación accidental. A cambio, el pago y la confirmación del pedido se gestionan fuera de la web, con intervención humana. La motivación económica fue confirmada por el responsable del proyecto; no se publican cifras de ahorro ni comparaciones de tarifas que no hayan sido medidas.
 
 **Tercera etapa — conectar la experiencia de marca con la operación.** La evolución no terminó en el carrito: se incorporó un formulario para que las personas compartieran su experiencia y recibieran el e-book Ritual 40+. Este recorrido reemplazó al antiguo formulario opcional de membresía conectado a n8n. El backend valida la solicitud y la entrega a Make; los módulos intermedios de Excel se sustituyeron por Google Sheets, dentro de Drive. Microsoft 365 envía un correo al cliente con el e-book y otro al equipo con la información recibida.
 
@@ -129,7 +129,7 @@ node scripts/verify-project-docs.mjs
 
 ```text
 src/                     Interfaz, rutas, carrito, contenido y medición
-api/                     Experiencias y adaptador Tiendanube deshabilitado
+api/                     Endpoint validado de experiencias hacia Make
 server/                  Backend local y verificación Turnstile compartida
 public/downloads/        E-book Ritual 40+
 public/email/            Logo estable para clientes de correo

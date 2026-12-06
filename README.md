@@ -14,7 +14,7 @@ Developed by **Diego Franco** for **cuarentamas / 40+**, a brand of ZENTIA HEALT
 
 Visitors can discover Colágeno Hidrolizado 40+, prepare an order to continue through WhatsApp, or share their experience to receive the Ritual 40+ e-book. The form validates submissions on the server and passes them to Make. The scenario sends an internal notification, emails the customer, and records the information in a Google Sheets document stored in Drive.
 
-**Documented baseline: September 2, 2026, America/Bogota.** The website is deployed, the Make scenario is active, the brand owner has approved the email and its buttons, and DKIM is enabled. The recorded tests demonstrate the working flow, while deduplication, delivery-state tracking, and error recovery still need improvement. This is not presented as an exactly-once transactional delivery system.
+**Documented baseline: September 2, 2026, America/Bogota.** The website is deployed, the Make scenario is active, the brand owner has approved the email and its buttons, and DKIM is enabled. The browser now preserves the same `submissionId` across retries, but the active Make scenario still needs to use it for durable deduplication; delivery-state tracking and error recovery also need improvement. This is not presented as an exactly-once transactional delivery system.
 
 ## The project story
 
@@ -22,7 +22,7 @@ Visitors can discover Colágeno Hidrolizado 40+, prepare an order to continue th
 
 **Stage 2 — a redesign and a shift to WhatsApp-assisted sales.** The brand experience was then redesigned, and the cart was adapted to prepare an order and continue the sale through WhatsApp. This was a business-led decision: reduce the investment required and make day-to-day operations and direct customer support easier.
 
-The change prioritized a solution that better fit the business at that stage, while preserving the Tiendanube integration's history in the repository. The trade-off is that payment and order confirmation happen outside the website, with human involvement. The project owner confirmed the cost and operational rationale; no unmeasured savings or pricing comparisons are claimed.
+The change prioritized a solution that better fit the business at that stage, while preserving the Tiendanube integration's history in Git and the case-study documentation. The inactive adapters and credential hooks were removed from the deployable tree so they cannot be re-enabled accidentally. The trade-off is that payment and order confirmation happen outside the website, with human involvement. The project owner confirmed the cost and operational rationale; no unmeasured savings or pricing comparisons are claimed.
 
 **Stage 3 — connecting the customer experience to business operations.** The evolution went beyond the cart. An experience-sharing form was introduced so customers could tell their story and receive the Ritual 40+ e-book. This replaced the earlier optional membership form connected to n8n. The backend validates the submission and hands it to Make; intermediate Excel modules were replaced with Google Sheets in Drive. Microsoft 365 sends the customer an email with the e-book link and the team a separate notification containing the submitted information.
 
@@ -129,7 +129,7 @@ node scripts/verify-project-docs.mjs
 
 ```text
 src/                     Interface, routes, cart, content and analytics
-api/                     Experience endpoint and disabled Tiendanube adapter
+api/                     Validated experience endpoint for the Make workflow
 server/                  Local backend and shared Turnstile verification
 public/downloads/        Ritual 40+ e-book
 public/email/            Stable logo for email clients

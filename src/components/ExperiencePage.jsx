@@ -5,6 +5,7 @@ import ritualCover from "../assets/editorial/ritual-40-cover.jpg";
 import TurnstileWidget from "./TurnstileWidget.jsx";
 
 const createInitialForm = () => ({
+  requestId: crypto.randomUUID(),
   nombre: "",
   email: "",
   celular: "",

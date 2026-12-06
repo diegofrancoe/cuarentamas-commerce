@@ -66,7 +66,8 @@ for (const [name, definition] of Object.entries(schema.properties)) {
   if (definition.maxLength) assert.ok(value.length <= definition.maxLength, name);
 }
 assert.equal(example.email, "cliente@example.com");
-assert.equal(example.ip, "192.0.2.1");
+assert.equal("ip" in example, false);
+assert.equal("userAgent" in example, false);
 assert.equal(example.mensaje, example.experiencia);
 assert.equal(example.ebookUrl, `https://cuarentamas.com${example.ebookPath}`);
 assert.ok(read("api/experiencia.js").includes('source: "web-experiencia-ritual-40"'));

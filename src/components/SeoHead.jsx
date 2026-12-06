@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import socialImage from "../assets/editorial/ritual-manana-40plus.jpg";
+import { baseStructuredData } from "../config/structuredData.js";
 
 const DEFAULT_META = {
   title: "40+",
@@ -147,28 +148,7 @@ const SeoHead = () => {
       const schema = document.createElement("script");
       schema.id = "schema-base-site";
       schema.type = "application/ld+json";
-      schema.text = JSON.stringify({
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            name: "40+",
-            alternateName: "cuarentamas",
-            url: baseUrl,
-            email: "contacto@cuarentamas.com",
-            sameAs: [
-              "https://www.instagram.com/cuarentamas_official/",
-              "https://www.facebook.com/cuarentamascom/",
-            ],
-          },
-          {
-            "@type": "WebSite",
-            name: "40+",
-            url: baseUrl,
-            inLanguage: "es-CO",
-          },
-        ],
-      });
+      schema.text = JSON.stringify(baseStructuredData);
       document.head.appendChild(schema);
     }
   }, [location.pathname]);

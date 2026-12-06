@@ -2,7 +2,7 @@
 
 [Guía principal de Make](../MAKE.md).
 
-Esta carpeta conserva el estado observado del escenario, no datos de clientes ni una nueva implementación. El blueprint procede de **Export blueprint** de Make; no se construyó deduciendo módulos desde un dibujo.
+Esta carpeta parte del estado observado del escenario y no contiene datos de clientes. El blueprint procede de **Export blueprint** de Make y ahora incorpora un mapeo seguro propuesto para HTML y Sheets. Esa modificación local no demuestra que Make la tenga desplegada.
 
 ## Saneamiento aplicado
 

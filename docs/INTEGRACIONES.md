@@ -20,7 +20,7 @@
 | Cloudflare Turnstile | Widget público y verificación server-side | Claves privadas en Vercel; acción `experience_form`; formulario real probado |
 | GoDaddy DNS | DNS del dominio y registros de correo | Dos CNAME DKIM publicados; no se publica acceso al panel |
 | Microsoft Defender | Firma DKIM del dominio | Habilitada en panel; [estado de autenticación](DNS-CORREO.md) |
-| Tiendanube | OAuth, consulta de catálogo y `draft_orders` del backend histórico | Retirado del recorrido visible; adaptadores conservados deshabilitados por defecto |
+| Tiendanube | OAuth, consulta de catálogo y `draft_orders` del backend histórico | Retirado del árbol desplegable; queda documentado y recuperable solo en el historial Git |
 | n8n / membresía | Webhook histórico del formulario opcional | Retirado del flujo actual; API antigua eliminada; no conectado a Make como dependencia |
 | Microsoft Excel | Dos módulos intermedios del escenario | Sustituidos por Google Sheets; no hay conector Excel en el snapshot actual |
 

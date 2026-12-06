@@ -1,12 +1,14 @@
 # Make — configuración real del formulario
 
-[Volver al README](../README.md) · Snapshot exportado el 2026-09-02 · Escenario **activo** al corte.
+[Volver al README](../README.md) · Snapshot exportado el 2026-09-02 · Escenario **activo** al corte histórico.
+
+> Estado de seguridad: el blueprint versionado incorpora una propuesta de endurecimiento posterior al snapshot: usa `safe.html.*` en correos y `safe.sheet.*` en Sheets. Git **no actualiza Make**. Hasta importar, reconectar, probar y activar esa versión en Make, el escenario externo no puede considerarse corregido.
 
 Escenario: `40+ · Experiencias y e-book Ritual 40+`, ID `6121732`, región `us2.make.com`. [Acceso del operador](https://us2.make.com/1690555/scenarios/6121732/edit) — requiere permisos; no es un enlace público a datos.
 
 ## Respaldo versionado
 
-- [Blueprint saneado](automation/make.blueprint.sanitized.json): derivado de la exportación real; no es un escenario idealizado.
+- [Blueprint saneado](automation/make.blueprint.sanitized.json): derivado de la exportación real y modificado con el mapeo seguro propuesto; todavía no acredita el estado de producción.
 - [Contrato JSON](automation/experience-payload.schema.json) y [ejemplo ficticio](automation/experience-payload.example.json).
 - [Encabezados de Sheets](automation/sheets-headers.csv): estructura A:S, sin filas de clientes.
 - [Plantillas HTML aprobadas](automation/emails/README.md): aviso interno y correo al cliente.
@@ -40,9 +42,9 @@ La hoja es un documento nativo de Google Sheets en Drive; carpeta registrada dur
 | Columnas | Campos | Mapeo actual |
 | --- | --- | --- |
 | A:D | `submissionId`, `submittedAt`, `source`, `formVersion` | Campos correspondientes del webhook 2 |
-| E:I | `nombre`, `email`, `celular`, `ciudad`, `experiencia` | Campos correspondientes del webhook 2 |
+| E:I | `nombre`, `email`, `celular`, `ciudad`, `experiencia` | Proyecciones `safe.sheet.*` generadas por el backend |
 | J:L | `consentimiento`, `autorizacionTestimonio`, `politicaDatosVersion` | Se conservan por separado |
-| M:P | `ebook`, `ebookRequested`, `ebookUrl`, `pageUrl` | Campos correspondientes del webhook 2 |
+| M:P | `ebook`, `ebookRequested`, `ebookUrl`, `pageUrl` | Campos autoritativos; `pageUrl` usa `safe.sheet.pageUrl` |
 | Q | `estadoEnvio` | Literal `pendiente` |
 | R:S | `fechaEnvio`, `errorEnvio` | Sin mapeo de escritura en el snapshot |
 
@@ -52,8 +54,8 @@ La salida del módulo 12 de la prueba de las 19:27:26 reporta `Table Range: Expe
 
 Ambos módulos usan la conexión Microsoft 365 del buzón `contacto@cuarentamas.com`.
 
-- **Interno:** datos del cliente, experiencia, autorizaciones, solicitud del e-book, página de origen e ID. Mantiene el texto aprobado.
-- **Cliente:** agradecimiento, regalo Ritual 40+, CTA de descarga y CTA de compra; saludo dinámico desde `nombre`.
+- **Interno:** datos del cliente, experiencia, autorizaciones, solicitud del e-book, página de origen e ID. Los campos públicos usan `safe.html.*`.
+- **Cliente:** agradecimiento, regalo Ritual 40+, CTA de descarga y CTA de compra; el saludo usa `safe.html.nombre`.
 - **Descarga:** `{{2.ebookUrl}}`, generado en backend como `https://cuarentamas.com/downloads/ebook-ritual-40.pdf`.
 - **Compra:** `https://cuarentamas.com/producto/colageno-hidrolizado-40`.
 - **Marca:** `https://cuarentamas.com/email/logo-40plus.jpg`, 88 px, cabecera `#124948`.
@@ -65,12 +67,12 @@ La política de testimonios no cambia: aceptar recibir el e-book no equivale a a
 
 La versión anterior de esta guía describía objetivos aún no implementados. La exportación permite corregirlos:
 
-1. **No hay deduplicación por ID.** `Search Rows` busca un registro de configuración, no `{{2.submissionId}}`. Reprocesar un envío puede volver a enviar ambos correos y crear otra fila; así ocurrió en la prueba controlada del logo.
+1. **El backend entrega un ID estable, pero Make aún no deduplica.** El navegador conserva `submissionId` durante los reintentos. `Search Rows` todavía busca un registro de configuración, no `{{2.submissionId}}`; hasta corregir el escenario activo, reprocesar un envío puede volver a enviar ambos correos y crear otra fila.
 2. **Los correos se ejecutan antes del registro.** Si falla Sheets, el cliente puede haber recibido ya su email.
 3. **No hay actualización final de estado.** Una fila puede seguir en `pendiente` aunque ambos correos se hayan enviado. No usar esa columna como evidencia de fracaso ni para reenvíos masivos.
-4. **No está configurada escritura `RAW`.** `USER_ENTERED` requiere revisar la interpretación de entradas y probar texto que comienza con caracteres de fórmula antes de escalar. No presentar `insertUnformatted` como garantía equivalente sin prueba.
+4. **La escritura sigue usando `USER_ENTERED`.** El blueprint propuesto mapea `safe.sheet.*`, que antepone un apóstrofo a entradas iniciadas por caracteres de fórmula. Debe probarse en una hoja controlada antes de activar el escenario.
 5. **No hay ruta explícita de errores / retry idempotente en el blueprint.** La aceptación HTTP del webhook no acredita el resultado de todo el escenario.
-6. **No hay escape HTML explícito documentado para campos libres.** Revisar antes de tratar cualquier entrada como segura en un correo HTML.
+6. **El escape HTML está preparado, pero no desplegado.** El backend genera `safe.html.*` y el blueprint propuesto lo consume; falta verificar la importación y el renderizado real de Make/Outlook.
 
 Estas limitaciones no se corrigieron silenciosamente durante la documentación. El flujo quedó activo tal como fue aprobado; las mejoras requieren una tarea de implementación y nuevas pruebas.
 
