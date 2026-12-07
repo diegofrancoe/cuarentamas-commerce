@@ -38,3 +38,6 @@ outputs/
 *.blueprint.json
 *.eml
 *.har
+
+# Private configuration and generated development output
+output/

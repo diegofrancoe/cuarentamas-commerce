@@ -76,3 +76,7 @@ docs/       Architecture and sanitized automation documentation
 The current purchase flow continues through WhatsApp. Payments and CRM are optional integrations, not current production features.
 
 <p align="center"><strong>Production:</strong> https://cuarentamas.com/</p>
+
+## Cloud development
+
+See [CLOUD.md](CLOUD.md) for the consolidated branch, browser setup, private configuration and verification steps.
