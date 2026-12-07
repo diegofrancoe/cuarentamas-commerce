@@ -1,12 +1,12 @@
-<p align="center"><img src="public/email/logo-40plus.jpg" alt="40+" width="100"></p>
+<p align="center"><img src="../../public/email/logo-40plus.jpg" alt="40+" width="100"></p>
 
 # cuarentamas — Commerce & Automation Engineering
 
-**English** · [Español](README.es.md)
+**English** · [Español](../../README.es.md)
 
 **An AI Solution Engineering case study: from a website with a Tiendanube-integrated shopping cart to a redesigned customer experience with WhatsApp-assisted sales and automated customer communications.**
 
-[Live website](https://cuarentamas.com/) · [Product](https://cuarentamas.com/producto/colageno-hidrolizado-40) · [Experience form](https://cuarentamas.com/comparte-tu-experiencia) · [Project history](docs/HISTORIA.en.md) · [Verification record — ES](docs/VERIFICACION.md)
+[Live website](https://cuarentamas.com/) · [Product](https://cuarentamas.com/producto/colageno-hidrolizado-40) · [Experience form](https://cuarentamas.com/comparte-tu-experiencia) · [Project history](../../docs/HISTORIA.en.md) · [Verification record — ES](../../docs/VERIFICACION.md)
 
 Developed by **Diego Franco** for **cuarentamas / 40+**, a brand of ZENTIA HEALTHCARE GROUP S.A.S. The project brings together user experience, frontend development, APIs, low-code automation, domain email, digital content delivery, and deployment. The brand is written as **cuarentamas** or **40+**.
 
@@ -30,7 +30,7 @@ The change prioritized a solution that better fit the business at that stage, wh
 
 **Stage 5 — verifying the result and preserving its history.** The public form was tested, both emails and the Sheets write were observed, and the owner confirmed that the branding and both buttons worked. The scenario was activated. Architecture, history, email templates, and a sanitized Make export were then documented. That review also revealed unfinished deduplication and recovery controls, which were recorded as explicit limitations rather than completed capabilities.
 
-The result is a commercial solution that evolved with business priorities, combining web development, automation, and operations. [Read the full history, commits, and decisions](docs/HISTORIA.en.md).
+The result is a commercial solution that evolved with business priorities, combining web development, automation, and operations. [Read the full history, commits, and decisions](../../docs/HISTORIA.en.md).
 
 ## The challenge and engineering contribution
 
@@ -38,11 +38,11 @@ The challenge was not just to redesign a landing page. It was to connect the cus
 
 | Competency | Applied work | Evidence |
 | --- | --- | --- |
-| Solution design | Separate presentation, validation, automation, and sales channels | [Architecture — ES](docs/ARQUITECTURA.md) |
-| Full-stack + low-code integration | Define the JSON contract across React, the API, Make, Sheets, and Microsoft 365 | [Contract and scenario — ES](docs/MAKE.md) |
-| AI-assisted engineering | Iterate on code, diagnosis, documentation, and testing with Codex, reviewed and approved by the project owner | [Evolution and decisions](docs/HISTORIA.en.md) |
-| Delivery and operations | Correct deployment, domain email, DKIM, links, and logo rendering | [Deployment — ES](docs/PUBLICACION.md), [email — ES](docs/DNS-CORREO.md) |
-| Quality and technical judgment | Distinguish implementation, observed tests, and pending work; exclude secrets and customer data | [Verification — ES](docs/VERIFICACION.md) |
+| Solution design | Separate presentation, validation, automation, and sales channels | [Architecture — ES](../../docs/ARQUITECTURA.md) |
+| Full-stack + low-code integration | Define the JSON contract across React, the API, Make, Sheets, and Microsoft 365 | [Contract and scenario — ES](../../docs/MAKE.md) |
+| AI-assisted engineering | Iterate on code, diagnosis, documentation, and testing with Codex, reviewed and approved by the project owner | [Evolution and decisions](../../docs/HISTORIA.en.md) |
+| Delivery and operations | Correct deployment, domain email, DKIM, links, and logo rendering | [Deployment — ES](../../docs/PUBLICACION.md), [email — ES](../../docs/DNS-CORREO.md) |
+| Quality and technical judgment | Distinguish implementation, observed tests, and pending work; exclude secrets and customer data | [Verification — ES](../../docs/VERIFICACION.md) |
 
 **AI scope:** AI assisted the engineering process. The deployed product does not include an LLM, chatbot, RAG system, or AI-based decision-making. Make runs deterministic automation. No unmeasured commercial results or savings are attributed to the project.
 
@@ -80,7 +80,7 @@ flowchart TD
     C -. links .-> P[PDF, logo and product page on Vercel]
 ```
 
-Make's sequence reflects the exported `flow`, not the modules' visual positions on the canvas. The current search does not implement deduplication by `submissionId`. [Exact configuration and implications — ES](docs/MAKE.md).
+Make's sequence reflects the exported `flow`, not the modules' visual positions on the canvas. The current search does not implement deduplication by `submissionId`. [Exact configuration and implications — ES](../../docs/MAKE.md).
 
 ## Included capabilities
 
@@ -117,7 +117,7 @@ npm run server
 
 Vite serves the frontend and proxies `/api` to the local server at `localhost:4000`. Keep `PORT=4000` or update the proxy as well. `npm run preview` serves the static build; it does not replace Vercel Functions or the local backend.
 
-The form needs private configuration to reach Make. **Do not connect local tests to a production scenario without preparing its recipients and side effects.** Development Turnstile keys are not valid for production. [Configuration and operations — ES](docs/PUBLICACION.md).
+The form needs private configuration to reach Make. **Do not connect local tests to a production scenario without preparing its recipients and side effects.** Development Turnstile keys are not valid for production. [Configuration and operations — ES](../../docs/PUBLICACION.md).
 
 ```bash
 npm run lint
@@ -142,17 +142,17 @@ The README and full project history are available in English and Spanish. Detail
 
 | Document | Purpose |
 | --- | --- |
-| [History and decisions](docs/HISTORIA.en.md) | Baseline, iterations, resolved incidents, Tiendanube, and n8n |
-| [Architecture — ES](docs/ARQUITECTURA.md) | Boundaries, contract, and data flow |
-| [Integration inventory — ES](docs/INTEGRACIONES.md) | WhatsApp, social channels, email, Drive, Sheets, Make, DNS, and hosting |
-| [Make — ES](docs/MAKE.md) | Observed configuration, mappings, limitations, and restoration |
-| [Deployment and maintenance — ES](docs/PUBLICACION.md) | Environments, Git, Vercel, operations, and rollback |
-| [Email and DNS — ES](docs/DNS-CORREO.md) | SPF, DKIM, DMARC, and delivery |
-| [Verification — ES](docs/VERIFICACION.md) | What was tested, how, and what is not yet demonstrated |
+| [History and decisions](../../docs/HISTORIA.en.md) | Baseline, iterations, resolved incidents, Tiendanube, and n8n |
+| [Architecture — ES](../../docs/ARQUITECTURA.md) | Boundaries, contract, and data flow |
+| [Integration inventory — ES](../../docs/INTEGRACIONES.md) | WhatsApp, social channels, email, Drive, Sheets, Make, DNS, and hosting |
+| [Make — ES](../../docs/MAKE.md) | Observed configuration, mappings, limitations, and restoration |
+| [Deployment and maintenance — ES](../../docs/PUBLICACION.md) | Environments, Git, Vercel, operations, and rollback |
+| [Email and DNS — ES](../../docs/DNS-CORREO.md) | SPF, DKIM, DMARC, and delivery |
+| [Verification — ES](../../docs/VERIFICACION.md) | What was tested, how, and what is not yet demonstrated |
 
 ## Traceability and portfolio use
 
-The approved application was already in `origin/main` through a **fast-forward** update, without a pull request or a separate merge commit. The [history](docs/HISTORIA.en.md) explains the distinction; no PR review that did not happen is claimed.
+The approved application was already in `origin/main` through a **fast-forward** update, without a pull request or a separate merge commit. The [history](../../docs/HISTORIA.en.md) explains the distinction; no PR review that did not happen is claimed.
 
 This repository is prepared as public portfolio evidence. Its history, assets and sanitized automation documentation were reviewed before release. Public visibility does not grant reuse rights: the code, brand assets, product material and visual content do not include an open-source or open-content license.
 

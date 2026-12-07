@@ -24,6 +24,7 @@ For Codex Cloud, select this repository and the same branch. Install dependencie
 Suggested project checks:
 
 ```sh
+npm run test:security
 npm run build
 ```
 

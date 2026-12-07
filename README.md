@@ -80,3 +80,5 @@ The current purchase flow continues through WhatsApp. Payments and CRM are optio
 ## Cloud development
 
 See [CLOUD.md](CLOUD.md) for the consolidated branch, browser setup, private configuration and verification steps.
+
+[Español](README.es.md)
