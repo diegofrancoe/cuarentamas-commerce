@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 import { businessInfo } from "../config/businessInfo.js";
+import { productStructuredData } from "../config/structuredData.js";
 import SiteHeader from "./SiteHeader.jsx";
 import productFront from "../assets/editorial/hero-producto-final.png";
 import productBack from "../assets/product_detail_figma_back_trimmed.png";
@@ -20,26 +21,6 @@ const ColagenoDetailPage = () => {
   const [quantity, setQuantity] = useState(1);
   const activeImage = side === "front" ? productFront : productBack;
   const totalPrice = product.price * quantity;
-  const productSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description:
-      "Péptidos de colágeno bovino hidrolizado tipo I y III, de sabor neutro, en presentación de 200 g.",
-    image: new URL(productFront, window.location.origin).href,
-    brand: { "@type": "Brand", name: businessInfo.brand },
-    manufacturer: { "@type": "Organization", name: businessInfo.manufacturer },
-    sku: "COLAGENO-40-200G",
-    offers: {
-      "@type": "Offer",
-      url: window.location.href,
-      priceCurrency: "COP",
-      price: "69900",
-      availability: "https://schema.org/InStock",
-      seller: { "@type": "Organization", name: businessInfo.legalName },
-    },
-  };
-
   const handleAdd = () => {
     addToCart({ ...product, image: productFront }, quantity);
     openCart();
@@ -47,7 +28,7 @@ const ColagenoDetailPage = () => {
 
   return (
     <main className="product-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productStructuredData) }} />
       <section className="product-hero">
         <SiteHeader />
 

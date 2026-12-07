@@ -30,15 +30,15 @@
     },
     {
       "path": "docs/automation/make.blueprint.sanitized.json",
-      "sha256": "f37cda1050cef816880760462430ea9c2cc51dabdfb0be450824fb9090ae82cc"
+      "sha256": "64f07aed0ea11e4ae8b7cee95452103b6cbac2e3678de8754688fd83b1d6a8e1"
     }
   ],
   "limitations": [
     "No submissionId deduplication in exported Make flow",
     "Emails precede Sheets in flow order",
     "estadoEnvio is always pendiente; no final update mapped",
-    "USER_ENTERED is configured, not RAW",
-    "No explicit error route or HTML escaping verified",
+    "USER_ENTERED remains configured; safe.sheet mappings require an external Make test",
+    "safe.html mappings are prepared locally but not verified in the active Make scenario",
     "No saved external Authentication-Results pass evidence",
     "No full payment or dispatch verification"
   ]

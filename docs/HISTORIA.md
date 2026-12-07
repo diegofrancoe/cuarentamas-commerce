@@ -52,7 +52,7 @@ Después se rediseñó el sitio y se adaptó la venta para continuar por WhatsAp
 
 La contrapartida de esta decisión es una operación de venta asistida: la web prepara el pedido, pero el pago, la confirmación y el despacho requieren gestión humana fuera del sitio. Esta evolución demuestra una decisión de arquitectura basada en restricciones de negocio, no solo un cambio visual.
 
-El recorrido actual prepara el pedido por WhatsApp. Se retiró Tiendanube de la interfaz; quedan `api/tiendanube-checkout.js` y rutas locales protegidas por banderas `ENABLE_TIENDANUBE_CHECKOUT` y `ENABLE_TIENDANUBE_ADMIN_ROUTES`, ambas desactivadas por defecto. No hay evidencia aquí de un pago histórico completado ni de revocación externa de todas las credenciales. Reactivarlo exige otro alcance, credenciales y pruebas; no basta con encender las banderas.
+El recorrido actual prepara el pedido por WhatsApp. Tiendanube se retiró también del árbol desplegable: ya no existen el adaptador, las rutas OAuth/administrativas ni las variables que permitían reactivarlas por configuración. La implementación histórica sigue recuperable en Git y explicada en este caso de estudio. No hay evidencia aquí de un pago histórico completado ni de revocación externa de todas las credenciales; una integración futura exige un alcance nuevo, credenciales nuevas y pruebas nuevas.
 
 ### 2. Experiencias y Make reemplazan membresía/n8n
 

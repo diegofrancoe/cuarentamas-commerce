@@ -30,7 +30,6 @@
 | `/downloads/ebook-ritual-40.pdf` | Descarga pública del PDF |
 | `/email/logo-40plus.jpg` | Imagen estable usada por el correo |
 | `POST /api/experiencia` | Recepción y validación del formulario |
-| `/api/tiendanube-checkout` | Adaptador heredado; responde 404 para POST si la bandera no es `true` |
 
 Las rutas desconocidas redirigen al inicio en React. El rewrite de Vercel permite navegación directa de la SPA. Archivos y funciones deben seguir comprobándose por sus respuestas reales después de cada despliegue.
 
@@ -40,7 +39,8 @@ Las rutas desconocidas redirigen al inicio en React. El rewrite de Vercel permit
 2. El navegador envía JSON a `/api/experiencia`, incluyendo token Turnstile y señales antispam.
 3. El servidor comprueba método, tipo de contenido, tamaño declarado, límite por IP, honeypot y tiempo mínimo; verifica Turnstile y valida longitudes y consentimiento.
 4. Normaliza los campos, genera `submissionId` con UUID y `submittedAt` en UTC. Construye el enlace del e-book desde `PUBLIC_SITE_URL`; no acepta un enlace arbitrario del visitante.
-5. Entrega el contrato a `EXPERIENCE_WEBHOOK_URL`; si existe `EXPERIENCE_WEBHOOK_TOKEN`, lo envía en `x-make-apikey`. La configuración productiva usa esta autenticación, aunque el código no exige que la variable exista.
+5. Genera campos separados y seguros para HTML (`safe.html.*`) y Google Sheets (`safe.sheet.*`). Los primeros codifican etiquetas; los segundos neutralizan valores que una hoja interpretaría como fórmulas.
+6. Entrega el contrato a `EXPERIENCE_WEBHOOK_URL` y exige `EXPERIENCE_WEBHOOK_TOKEN`, enviado en `x-make-apikey`. Si falta cualquiera de los dos, el flujo falla cerrado y no llama a Make.
 6. Make procesa la secuencia exportada: **2 → 9 → 10 → 11 → 12**. Los correos preceden a Sheets en el orden de ejecución actual.
 7. La web muestra éxito cuando Make acepta la petición. Esto **no acredita por sí mismo** que un correo haya llegado ni que una fila se haya guardado; la evidencia de esos resultados está en Make y el buzón.
 

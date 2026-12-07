@@ -25,8 +25,7 @@
     "contactEmail",
     "submittedAt",
     "pageUrl",
-    "userAgent",
-    "ip"
+    "safe"
   ],
   "properties": {
     "submissionId": {
@@ -102,11 +101,39 @@
     "pageUrl": {
       "type": "string"
     },
-    "userAgent": {
-      "type": "string"
-    },
-    "ip": {
-      "type": "string"
+    "safe": {
+      "description": "Proyecciones generadas por el servidor para contextos de salida concretos. No reemplazan los valores validados originales.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["html", "sheet"],
+      "properties": {
+        "html": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nombre", "email", "celular", "ciudad", "experiencia", "pageUrl"],
+          "properties": {
+            "nombre": { "type": "string" },
+            "email": { "type": "string" },
+            "celular": { "type": "string" },
+            "ciudad": { "type": "string" },
+            "experiencia": { "type": "string" },
+            "pageUrl": { "type": "string" }
+          }
+        },
+        "sheet": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nombre", "email", "celular", "ciudad", "experiencia", "pageUrl"],
+          "properties": {
+            "nombre": { "type": "string" },
+            "email": { "type": "string" },
+            "celular": { "type": "string" },
+            "ciudad": { "type": "string" },
+            "experiencia": { "type": "string" },
+            "pageUrl": { "type": "string" }
+          }
+        }
+      }
     }
   }
 }

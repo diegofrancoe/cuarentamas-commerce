@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "tailwind:init": "tailwindcss init -p",
-    "server": "node server/index.js"
+    "server": "node server/index.js",
+    "test:security": "node --test server/csp-structured-data.test.js server/experience-security.test.js"
   },
   "dependencies": {
     "axios": "^1.7.9",

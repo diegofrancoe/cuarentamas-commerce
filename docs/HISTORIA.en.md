@@ -52,7 +52,7 @@ The site was subsequently redesigned, and the sales journey was adapted to conti
 
 The trade-off is an assisted-sales model: the website prepares the order, while payment, confirmation, and dispatch require human handling outside the site. This evolution demonstrates an architecture decision driven by business constraints, not just a visual change.
 
-Tiendanube was removed from the visible journey. `api/tiendanube-checkout.js` and local routes remain behind `ENABLE_TIENDANUBE_CHECKOUT` and `ENABLE_TIENDANUBE_ADMIN_ROUTES`, both disabled by default. This repository does not establish that a historical payment was completed or that all external credentials were revoked. Reactivation requires a separate scope, credentials, and testing—not simply enabling the flags.
+Tiendanube was also removed from the deployable tree: the adapter, OAuth/admin routes, and configuration switches that could reactivate them no longer exist. The historical implementation remains recoverable in Git and documented in this case study. This repository does not establish that a historical payment was completed or that every external credential was revoked; any future integration requires a new scope, new credentials, and new testing.
 
 ### 2. Experiences and Make replace membership/n8n
 

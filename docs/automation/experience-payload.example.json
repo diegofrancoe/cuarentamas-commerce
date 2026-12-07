@@ -19,6 +19,22 @@
   "contactEmail": "contacto@cuarentamas.com",
   "submittedAt": "2026-09-02T12:00:00.000Z",
   "pageUrl": "https://cuarentamas.com/comparte-tu-experiencia",
-  "userAgent": "Ejemplo documental; no corresponde a una persona real",
-  "ip": "192.0.2.1"
+  "safe": {
+    "html": {
+      "nombre": "Persona de ejemplo",
+      "email": "cliente@example.com",
+      "celular": "",
+      "ciudad": "Ciudad de ejemplo",
+      "experiencia": "Esta es una experiencia ficticia para documentar el contrato de integración.",
+      "pageUrl": "https://cuarentamas.com/comparte-tu-experiencia"
+    },
+    "sheet": {
+      "nombre": "Persona de ejemplo",
+      "email": "cliente@example.com",
+      "celular": "",
+      "ciudad": "Ciudad de ejemplo",
+      "experiencia": "Esta es una experiencia ficticia para documentar el contrato de integración.",
+      "pageUrl": "https://cuarentamas.com/comparte-tu-experiencia"
+    }
+  }
 }

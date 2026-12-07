@@ -25,7 +25,7 @@ La plantilla versionada es [`.env.example`](../.env.example). Nunca copiar valor
 | Variable | Ubicación / uso |
 | --- | --- |
 | `EXPERIENCE_WEBHOOK_URL` | Secreto operativo del backend: endpoint privado Make |
-| `EXPERIENCE_WEBHOOK_TOKEN` | Solo servidor; clave enviada como `x-make-apikey` |
+| `EXPERIENCE_WEBHOOK_TOKEN` | Obligatoria y solo servidor; clave enviada como `x-make-apikey` |
 | `PUBLIC_SITE_URL` | Servidor; `https://cuarentamas.com`; base del enlace al PDF |
 | `TURNSTILE_SECRET_KEY` | Solo servidor; validación Cloudflare |
 | `TURNSTILE_EXPECTED_ACTION` | Servidor; `experience_form` |
@@ -33,9 +33,6 @@ La plantilla versionada es [`.env.example`](../.env.example). Nunca copiar valor
 | `VITE_TURNSTILE_SITE_KEY` | Pública, incorporada al build del frontend |
 | `VITE_META_PIXEL_ID` | Identificador público; PageView tras consentimiento |
 | `PORT`, `ALLOWED_ORIGINS` | Servidor Express local; Vite apunta a 4000 |
-| `ENABLE_TIENDANUBE_CHECKOUT` | Mantener `false` mientras el pedido sea por WhatsApp |
-| `ENABLE_TIENDANUBE_ADMIN_ROUTES` | Mantener `false`; rutas locales históricas no operativas |
-| `TIENDANUBE_*` | Variables históricas de aplicación, tienda, variante y token; no necesarias para el flujo actual |
 | `VITE_ENABLE_MEMBRESIA` | Vestigio de configuración; no activa una ruta actual |
 
 Cambiar `VITE_*` exige reconstruir. Separar Production / Preview / Development y no enviar pruebas de preview a clientes reales. Que las variables tengan nombre en el repo no demuestra que tengan valor en cada entorno.

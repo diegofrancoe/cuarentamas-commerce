@@ -1,0 +1,14 @@
+{
+  "name": "cuarentamas-commerce",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "forwardPorts": [
+    5173
+  ],
+  "portsAttributes": {
+    "5173": {
+      "label": "cuarentamas-commerce",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "npm ci --no-audit --no-fund"
+}
